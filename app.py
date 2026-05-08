@@ -10,8 +10,8 @@ avatar_url = "https://img2.arabsh.com/i/00346/584fom6x05id.jpg"
 st.title("🤖 AMIN-AI")
 st.write("مرحباً بك في عالم أمين العبيدي للذكاء الاصطناعي")
 
-# 3. إعداد الـ API Key (جرب المفتاح ده)
-API_KEY = "AIzaSyCKwvOdVo75kAIK7Fw35eRPiJ0xO_3UsRM"
+# 3. الـ API Key الخاص بك (امسح الكلمة اللي بالعربي وحط كودك مكانها)
+API_KEY = "AIzaSyCh6ZYetLxnC0tlhRdMe8XE-0Pj1E_xKYU"
 genai.configure(api_key=API_KEY)
 
 model = genai.GenerativeModel('gemini-1.5-flash')
@@ -34,10 +34,8 @@ if prompt := st.chat_input("اسأل AMIN AI..."):
 
     with st.chat_message("assistant", avatar=avatar_url):
         try:
-            # محاولة توليد رد
             response = model.generate_content(prompt)
             st.markdown(response.text)
             st.session_state.messages.append({"role": "assistant", "content": response.text})
         except Exception as e:
-            st.error("يا أمين، الـ API Key محتاج يتغير. ادخل على الموقع ده هات مفتاح جديد: https://aistudio.google.com/app/apikey")
-            st.info(f"الخطأ التقني: {e}")
+            st.error(f"الخطأ: {e}
