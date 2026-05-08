@@ -1,41 +1,34 @@
 import streamlit as st
 import google.generativeai as genai
 
-# 1. إعداد الواجهة
-st.set_page_config(page_title="AMIN AI", page_icon="🤖", layout="centered")
+# إعداد الواجهة
+st.set_page_config(page_title="AMIN AI", page_icon="🤖")
 
-# 2. رابط صورتك الشخصية
+# رابط صورتك
 avatar_url = "https://img2.arabsh.com/i/00346/584fom6x05id.jpg"
 
 st.title("🤖 AMIN-AI")
-st.write("مرحباً بك في عالم أمين العبيدي للذكاء الاصطناعي")
 
-# 3. الـ API Key الخاص بك (اللي بيبدأ بـ AIza)
-API_KEY = "AIzaSyCsGi0fuT3IJFd39PhvvRTs6nDH9OaSteg" # حط المفتاح بتاعك هنا كامل
-genai.configure(api_key=API_KEY)
+# تأكد إن المفتاح بتاعك محطوط هنا صح
+genai.configure(api_key="AIzaSyDbl6W6ajz0WGopztnP8-nsJKo3-Jgqg-U")
 
-model = genai.GenerativeModel('gemini-1.5-flash')
+# تغيير الموديل لنسخة مستقرة (Gemini 1.5 Pro) عشان نتفادى خطأ 404
+model = genai.GenerativeModel('gemini-1.5-pro')
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# عرض الرسائل
-for message in st.session_state.messages:
-    role = message["role"]
-    avatar = avatar_url if role == "assistant" else "👤"
-    with st.chat_message(role, avatar=avatar):
-        st.markdown(message["content"])
+for m in st.session_state.messages:
+    with st.chat_message(m["role"], avatar=(avatar_url if m["role"]=="assistant" else "👤")):
+        st.markdown(m["content"])
 
-# منطقة الشات
-if prompt := st.chat_input("اسأل AMIN AI..."):
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user", avatar="👤"):
-        st.markdown(prompt)
-
+if p := st.chat_input("اسأل AMIN AI..."):
+    st.session_state.messages.append({"role": "user", "content": p})
+    with st.chat_message("user", avatar="👤"): st.markdown(p)
     with st.chat_message("assistant", avatar=avatar_url):
         try:
-            response = model.generate_content(prompt)
-            st.markdown(response.text)
-            st.session_state.messages.append({"role": "assistant", "content": response.text})
+            r = model.generate_content(p)
+            st.markdown(r.text)
+            st.session_state.messages.append({"role": "assistant", "content": r.text})
         except Exception as e:
-            st.error(f"Error: {e}")
+            st.error(f"حدث خطأ: {e}")
